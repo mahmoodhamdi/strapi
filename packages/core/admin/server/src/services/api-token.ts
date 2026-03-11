@@ -835,9 +835,11 @@ const list = async <K extends AnyApiToken['kind']>(
   }
 
   return tokens.map((token) =>
-    token.kind === 'content-api'
+    token.kind === null || token.kind === 'content-api'
       ? {
           ...token,
+          // Tokens created before kind introduction case: force kind to be content-api
+          kind: 'content-api',
           permissions: flattenTokenPermissions(token.permissions),
         }
       : token
